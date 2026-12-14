@@ -1,0 +1,73 @@
+runs accepted: 10 of 10
+  node: "v22.22.2"
+  v8: "12.4.254.21-node.39"
+  os: "Darwin 25.5.0 arm64"
+  cpu: "Apple M1 Pro"
+  cores: 8
+  power: "Now drawing from 'AC Power'"
+  revision: "37d26d5b55fc197e94f4012d2b385ac86267c179"
+  iterations: 1000
+  samples: 1000
+  warmup: 100
+  timestamps: 2026-12-14T11:42:40.812Z .. 2026-12-14T11:45:31.196Z
+  load average (1 min) per run: [9.2, 8.4, 8.2, 9.4, 8.5, 8.7, 7.9, 6.9, 8.2, 7.9]
+
+Assertions (identical in all accepted runs):
+scheme                V1  V2  V3 V3b V3c V4a V4b  V5  r_m r_i | arr pro err  c chain errF  p pLit | dirA dirP dirE resId
+01-baseline            0   0   0   0   0   0   0   0    0   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+07-prototype           0   0   0   0   0   0   0   0    0   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+02-context             0   0   1   1   1   0   1   1    0   0 |   0   0   0  0     0    1  0    1 |    0    0    0     0
+03-context-fixed-c     1   1   1   1   1   0   1   1    1   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+04-primordials-c       1   1   1   1   1   0   0   0    1   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+05-extends             0   0   0   0   0   0   0   0    0   0 |   2   2   2  2     1    1  1    1 |    1    0    1     0
+06-forward             0   0   0   0   0   0   0   0    0   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+08-module-c            1   0   1   0   1   0   0   0    0   0 |   1   1   1  1     1    1  0    0 |    0    0    0     0
+09-proto-c             1   1   1   1   1   0   0   0    1   0 |   2   2   2  2     1    1  1    1 |    1    1    1     1
+
+Internal-phase / userland-phase hit counts per vector:
+01-baseline          V1=1/0 V2=1/0 V3=2/3 V3b=2/3 V3c=1/0 V4a=2/0 V4b=2/0 V5=0/0
+07-prototype         V1=1/0 V2=1/0 V3=2/3 V3b=2/3 V3c=1/0 V4a=2/0 V4b=2/0 V5=0/0
+02-context           V1=1/0 V2=1/0 V3=0/1 V3b=0/1 V3c=0/0 V4a=2/0 V4b=0/0 V5=0/0
+03-context-fixed-c   V1=0/0 V2=0/0 V3=0/1 V3b=0/1 V3c=0/0 V4a=2/0 V4b=0/0 V5=0/0
+04-primordials-c     V1=0/0 V2=0/0 V3=0/1 V3b=0/1 V3c=0/0 V4a=2/0 V4b=2/0 V5=0/0
+05-extends           V1=1/0 V2=1/0 V3=2/3 V3b=2/3 V3c=1/0 V4a=2/0 V4b=2/0 V5=0/0
+06-forward           V1=1/0 V2=1/0 V3=2/3 V3b=2/3 V3c=1/0 V4a=2/0 V4b=2/0 V5=0/0
+08-module-c          V1=0/0 V2=1/0 V3=0/1 V3b=2/4 V3c=0/0 V4a=2/0 V4b=2/0 V5=0/0
+09-proto-c           V1=0/0 V2=0/0 V3=0/1 V3b=0/1 V3c=0/0 V4a=2/0 V4b=2/0 V5=0/0
+
+All timed keys (median of run medians, ms per 1000 calls = µs per call; 95 % bootstrap CI; load ms):
+  01-baseline          n=10   0.0388 [0.0383, 0.0400]  min-run 0.0380 max-run 0.0423  load   1.649 [1.428, 2.034]  registered
+  02-context           n=10   0.1866 [0.1776, 0.2144]  min-run 0.1715 max-run 0.2165  load   2.429 [1.942, 3.368]  registered
+  02-context-up        n=10   0.1312 [0.1294, 0.1446]  min-run 0.1255 max-run 0.1644  load   2.270 [1.763, 2.993]  timing-only
+  03-context-fixed     n=10   0.3533 [0.3344, 0.3641]  min-run 0.3338 max-run 0.3873  load   2.294 [1.986, 2.628]  timing-only
+  03-context-fixed-c   n=10   0.3467 [0.3394, 0.3676]  min-run 0.3346 max-run 0.4019  load   1.983 [1.752, 2.512]  registered
+  04-primordials       n=10   0.1128 [0.1102, 0.1176]  min-run 0.1081 max-run 0.1440  load   2.238 [1.713, 2.652]  timing-only
+  04-primordials-c     n=10   0.1127 [0.1096, 0.1205]  min-run 0.1074 max-run 0.1273  load   2.333 [1.952, 2.572]  registered
+  05-extends           n=10   0.3112 [0.2934, 0.3245]  min-run 0.2879 max-run 0.3326  load   2.043 [1.622, 2.506]  registered
+  05-extends-np        n=10   0.1122 [0.1085, 0.1206]  min-run 0.1063 max-run 0.1251  load   2.313 [1.836, 2.574]  timing-only
+  06-forward           n=10   0.1142 [0.1091, 0.1201]  min-run 0.1070 max-run 0.1249  load   2.319 [1.913, 2.512]  registered
+  07-prototype         n=10   0.1118 [0.1082, 0.1210]  min-run 0.1077 max-run 0.1282  load   2.738 [2.535, 3.151]  registered
+  08-module-c          n=10   0.1123 [0.1109, 0.1173]  min-run 0.1096 max-run 0.1245  load   3.558 [3.115, 4.226]  registered
+  08-module-c-ng       n=10   0.1126 [0.1091, 0.1198]  min-run 0.1064 max-run 0.1217  load   3.284 [2.817, 4.173]  timing-only
+  08-module-copy       n=10   0.0510 [0.0501, 0.0520]  min-run 0.0494 max-run 0.0558  load   3.372 [2.996, 3.597]  timing-only
+  08-module-copy-ng    n=10   0.0519 [0.0500, 0.0539]  min-run 0.0489 max-run 0.0658  load   3.843 [3.270, 4.432]  timing-only
+  09-proto             n=10   0.1107 [0.1086, 0.1155]  min-run 0.1062 max-run 0.1247  load   2.362 [2.151, 2.663]  timing-only
+  09-proto-c           n=10   0.1116 [0.1094, 0.1195]  min-run 0.1077 max-run 0.1228  load   2.480 [2.033, 3.038]  registered
+
+Contrasts (ratio of medians A/B, 95 % bootstrap CI resampling both series; descriptive):
+  03-context-fixed-c   / 03-context-fixed      0.981 [0.946, 1.065]
+  04-primordials-c     / 04-primordials        0.999 [0.955, 1.059]
+  09-proto-c           / 09-proto              1.008 [0.963, 1.080]
+  08-module-copy       / 08-module-c           0.454 [0.428, 0.462]
+  08-module-c-ng       / 08-module-c           1.003 [0.943, 1.067]
+  08-module-copy-ng    / 08-module-copy        1.018 [0.974, 1.056]
+  08-module-copy-ng    / 08-module-c-ng        0.461 [0.429, 0.481]
+  08-module-c          / 07-prototype          1.005 [0.922, 1.056]
+  08-module-c-ng       / 07-prototype          1.007 [0.917, 1.072]
+  05-extends-np        / 05-extends            0.361 [0.341, 0.401]
+  05-extends-np        / 07-prototype          1.004 [0.918, 1.081]
+  02-context-up        / 02-context            0.703 [0.612, 0.784]
+  02-context-up        / 03-context-fixed-c    0.378 [0.356, 0.417]
+  07-prototype         / 01-baseline           2.878 [2.759, 3.124]
+
+08 binding sets: {'08-module-c': ['{"internal": "internal", "userland": "userland"}'], '08-module-c-ng': ['{"internal": "internal", "userland": "userland"}'], '08-module-copy': ['{"internal": "internal", "userland": "userland"}'], '08-module-copy-ng': ['{"internal": "internal", "userland": "userland"}']}

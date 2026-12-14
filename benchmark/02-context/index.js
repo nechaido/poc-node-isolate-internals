@@ -37,5 +37,8 @@ const userland = evaluateCommonJs({
 });
 
 const benchmark = (iterations) => userland.benchmark(internal, iterations);
+const loadUserland = (filename) => (
+  evaluateCommonJs({ context: userlandContext, filename })
+);
 
-module.exports = { benchmark };
+module.exports = { benchmark, internal, loadUserland };

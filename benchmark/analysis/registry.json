@@ -1,0 +1,20 @@
+{
+  "_comment": "Exact JSON keys of the registered schemes (protocol.md). stats.py and select.py use these keys verbatim; any other key in a results file (ablation or -c2 variant) is reported separately and never enters selection or the comparison family. legacy_aliases are used ONLY when a file contains none of the primary keys (the pre-revision results.json).",
+  "references": { "R0": "01-baseline", "R1": "07-prototype" },
+  "candidates": ["02-context", "03-context-fixed-c", "04-primordials-c", "05-extends", "06-forward", "08-module-c", "09-proto-c"],
+  "order": ["02-context", "03-context-fixed-c", "04-primordials-c", "05-extends", "06-forward", "08-module-c", "09-proto-c"],
+  "ctx": "03-context-fixed-c",
+  "band": ["04-primordials-c", "06-forward", "09-proto-c", "07-prototype"],
+  "same_realm": ["04-primordials-c", "05-extends", "06-forward", "08-module-c", "09-proto-c"],
+  "binding_validated_prefixes": ["08-module"],
+  "margin": 0.05,
+  "boot": 2000,
+  "seed": 1,
+  "min_load_observations": 2,
+  "legacy_aliases": {
+    "03-context-fixed-c": "03-context-fixed",
+    "04-primordials-c": "04-primordials",
+    "08-module-c": "08-module",
+    "09-proto-c": "09-proto"
+  }
+}

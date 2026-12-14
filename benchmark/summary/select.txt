@@ -1,0 +1,21 @@
+runs accepted: 10 of 10 (rejected: none)
+predicates (registered candidates):
+  02-context             {'r_m': 0, 'r_i': 0, 'c': 0, 'p': 0, 'chaining': 0, 'errorFields': 1}  0.1866  n=10
+  03-context-fixed-c     {'r_m': 1, 'r_i': 0, 'c': 2, 'p': 1, 'chaining': 1, 'errorFields': 1}  0.3467  n=10
+  04-primordials-c       {'r_m': 1, 'r_i': 0, 'c': 2, 'p': 1, 'chaining': 1, 'errorFields': 1}  0.1127  n=10
+  05-extends             {'r_m': 0, 'r_i': 0, 'c': 2, 'p': 1, 'chaining': 1, 'errorFields': 1}  0.3112  n=10
+  06-forward             {'r_m': 0, 'r_i': 0, 'c': 2, 'p': 1, 'chaining': 1, 'errorFields': 1}  0.1142  n=10
+  08-module-c            {'r_m': 0, 'r_i': 0, 'c': 1, 'p': 0, 'chaining': 1, 'errorFields': 1}  0.1123  n=10
+  09-proto-c             {'r_m': 1, 'r_i': 0, 'c': 2, 'p': 1, 'chaining': 1, 'errorFields': 1}  0.1116  n=10
+
+K_r: admissible=['09-proto-c', '04-primordials-c', '03-context-fixed-c']
+  tie set=['09-proto-c']  selection=['09-proto-c']
+  indicator: 2 of 4 candidates with median ≤ 1.05 × the selection fail a required check: ['06-forward', '08-module-c']
+
+K_ri: admissible=['09-proto-c', '04-primordials-c', '03-context-fixed-c']
+  tie set=['09-proto-c']  selection=['09-proto-c']
+  indicator: 2 of 4 candidates with median ≤ 1.05 × the selection fail a required check: ['06-forward', '08-module-c']
+
+K_rip: admissible=['09-proto-c', '04-primordials-c', '03-context-fixed-c']
+  tie set=['09-proto-c']  selection=['09-proto-c']
+  indicator: 2 of 4 candidates with median ≤ 1.05 × the selection fail a required check: ['06-forward', '08-module-c']

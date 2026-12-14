@@ -1,0 +1,30 @@
+unregistered keys (reported separately, excluded from selection and comparisons): ['02-context-up', '03-context-fixed', '04-primordials', '05-extends-np', '08-module-c-ng', '08-module-copy', '08-module-copy-ng', '09-proto']
+runs accepted: 10 of 10 (rejected: none) | iterations per sample: 1000 | observation unit: process-run medians (inference)
+
+scheme                 n   median              95% CI                 IQR     p95     min     max  ns/op  drift          load ms [CI]              x R0 [CI]              x R1 [CI]
+01-baseline           10   0.0388 [  0.0383,  0.0400] [  0.0383,  0.0401]  0.0891   0.037   1.255   38.8  1.006   1.649 [1.428,2.034]      1.000 (reference)    0.347 [0.318,0.361]
+07-prototype          10   0.1118 [  0.1082,  0.1210] [  0.1082,  0.1221]  0.1908   0.102  11.273  111.8  1.002   2.738 [2.535,3.151]    2.878 [2.759,3.124]      1.000 (reference)
+02-context            10   0.1866 [  0.1776,  0.2144] [  0.1764,  0.2144]  0.2624   0.159   4.397  186.6  0.964   2.429 [1.942,3.368]    4.803 [4.511,5.496]    1.669 [1.512,1.912]
+03-context-fixed-c    10   0.3467 [  0.3394,  0.3676] [  0.3383,  0.3688]  0.4466   0.320  30.737  346.7  0.987   1.983 [1.752,2.512]    8.925 [8.602,9.491]    3.101 [2.851,3.308]
+04-primordials-c      10   0.1127 [  0.1096,  0.1205] [  0.1095,  0.1198]  0.1897   0.103   0.771  112.7  0.989   2.333 [1.952,2.572]    2.901 [2.772,3.072]    1.008 [0.916,1.069]
+05-extends            10   0.3112 [  0.2934,  0.3245] [  0.2932,  0.3251]  0.4059   0.246   8.201  311.2  0.956   2.043 [1.622,2.506]    8.012 [7.439,8.406]    2.784 [2.488,2.937]
+06-forward            10   0.1142 [  0.1091,  0.1201] [  0.1091,  0.1196]  0.2024   0.102   5.204  114.2  0.997   2.319 [1.913,2.512]    2.941 [2.773,3.071]    1.022 [0.926,1.078]
+08-module-c           10   0.1123 [  0.1109,  0.1173] [  0.1108,  0.1184]  0.1978   0.102   4.160  112.3  1.012   3.558 [3.115,4.226]    2.891 [2.793,3.039]    1.005 [0.922,1.056]
+09-proto-c            10   0.1116 [  0.1094,  0.1195] [  0.1092,  0.1200]  0.1908   0.103  11.438  111.6  0.983   2.480 [2.033,3.038]    2.873 [2.776,3.077]    0.998 [0.913,1.069]
+
+Registered comparison family: 11 rows (always 11); Holm over all 11, missing ones keep p = 1; test: exact permutation; margin ±5%
+fam   A                    B                        p raw    p Holm   delta       ratio CI A/B  verdict
+band  04-primordials-c     06-forward                   1         1  +0.000 [  0.931,  1.056]  not shown different, not shown equivalent
+band  04-primordials-c     09-proto-c               0.796         1  +0.080 [  0.935,  1.063]  not shown different, not shown equivalent
+band  04-primordials-c     07-prototype             0.971         1  +0.020 [  0.916,  1.069]  not shown different, not shown equivalent
+band  06-forward           09-proto-c               0.796         1  +0.080 [  0.941,  1.072]  not shown different, not shown equivalent
+band  06-forward           07-prototype             0.971         1  -0.020 [  0.926,  1.078]  not shown different, not shown equivalent
+band  09-proto-c           07-prototype             0.971         1  -0.020 [  0.913,  1.069]  not shown different, not shown equivalent
+vs03  04-primordials-c     03-context-fixed-c    1.08e-05  0.000119  -1.000 [  0.303,  0.343]  A cheaper than 03 (Holm p<0.05, CI<1)
+vs03  05-extends           03-context-fixed-c    1.08e-05  0.000119  -1.000 [  0.815,  0.944]  A cheaper than 03 (Holm p<0.05, CI<1)
+vs03  06-forward           03-context-fixed-c    1.08e-05  0.000119  -1.000 [  0.303,  0.345]  A cheaper than 03 (Holm p<0.05, CI<1)
+vs03  08-module-c          03-context-fixed-c    1.08e-05  0.000119  -1.000 [  0.304,  0.340]  A cheaper than 03 (Holm p<0.05, CI<1)
+vs03  09-proto-c           03-context-fixed-c    1.08e-05  0.000119  -1.000 [  0.302,  0.345]  A cheaper than 03 (Holm p<0.05, CI<1)
+
+Same-realm schemes cheaper than 03 under Holm and CI: ['04-primordials-c', '05-extends', '06-forward', '08-module-c', '09-proto-c'] — H2 additionally requires both comparands to satisfy the same contract (select.py).
+smallest attainable exact p at n=10: 1.08e-05; after Holm over 11: 0.000119
